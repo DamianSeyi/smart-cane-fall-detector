@@ -82,7 +82,7 @@ I ran every test in the Tinkercad simulation on 25 December 2026, and all 9 pass
 ## Design decisions
 
 - **A state machine, not logic gates.** The first version was designed as a logic circuit: A = S + F·I·T, meaning alert if SOS is pressed, or if free fall, impact and stillness are all true. Logic gates only see the present moment, but in a real fall those three happen one after another. The state machine remembers what has happened and when.
-- **Detection kept separate from the hardware.** `updateFallDetector()` takes the magnitude, the SOS state and the time, and returns the new state and any alert. It never reads a pin, so it can be tested on a PC. The same logic, in portable C with unit tests, is in [fall-detector-c](https://github.com/DamianSeyi/fall-detector-c).
+- **Detection kept separate from the hardware.** `updateFallDetector()` takes the magnitude, the SOS state and the time, and returns the new state and any alert. It never reads a pin, so it can be tested on a PC. A portable C version with unit tests, fall-detector-c, is in progress.
 - **No `delay()`.** Everything is timed with `millis()`, so the SOS button is checked on every pass of the loop. Timers use unsigned subtraction (`now - start`), which stays correct when `millis()` rolls over after about 49 days.
 - **A debounced button.** A press only counts once the reading has been steady for 30ms.
 - **Fixed text kept in flash memory.** Messages use `F("...")`, which saves the Uno's 2 KB of RAM.
